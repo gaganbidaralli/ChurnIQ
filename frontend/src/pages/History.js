@@ -13,13 +13,9 @@ import {
   IconButton,
   TextField,
   MenuItem,
-  Grid,
   LinearProgress
 } from "@mui/material";
 import { 
-  History as HistoryIcon, 
-  FilterAlt, 
-  Search, 
   Bolt, 
   Visibility 
 } from "@mui/icons-material";

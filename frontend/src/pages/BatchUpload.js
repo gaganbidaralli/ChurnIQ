@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { 
   Box, Typography, Paper, Button, LinearProgress, Alert,
-  Grid, Divider, List, ListItem, ListItemText, ListItemIcon,
+  Grid, Divider,
   Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Chip
 } from "@mui/material";
 import { 
-  CheckCircle, Bolt, CloudUpload, AutoGraph, Download
+  Bolt, CloudUpload, AutoGraph, Download
 } from "@mui/icons-material";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "../services/api";

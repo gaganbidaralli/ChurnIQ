@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { 
   Box, Typography, Grid, Paper, TextField, MenuItem, 
-  Button, CircularProgress, Chip, Divider, List, ListItem, ListItemIcon, ListItemText
+  Button, CircularProgress, Chip, Divider
 } from "@mui/material";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -224,7 +224,7 @@ export default function SinglePredict() {
                           {parseExplanation(result.reasons[0]).map((line, i) => {
                             const isBold = line.startsWith('**') || line.startsWith('#');
                             const isBullet = line.startsWith('-') || line.startsWith('•');
-                            const cleanLine = line.replace(/^\*\*|^\#\#+\s|^-\s|^•\s/g, '').replace(/\*\*/g, '');
+                            const cleanLine = line.replace(/^\*\*|^##+\s|^-\s|^•\s/g, '').replace(/\*\*/g, '');
                             if (!cleanLine.trim()) return <Box key={i} sx={{ my: 0.5 }} />;
                             return (
                               <Box key={i} sx={{ display: 'flex', gap: 1.5, mb: 1.5, alignItems: 'flex-start' }}>

@@ -5,7 +5,7 @@ import {
   Button, Typography, Box, Chip, Divider, Paper,
   Grid, CircularProgress, Alert, LinearProgress
 } from "@mui/material";
-import { ArrowBack, AutoAwesome, Person, Router, DataUsage, PhoneEnabled, Sms, Timer, HourglassEmpty, PictureAsPdf } from "@mui/icons-material";
+import { ArrowBack, AutoAwesome, Router, DataUsage, PhoneEnabled, Sms, Timer, HourglassEmpty, PictureAsPdf } from "@mui/icons-material";
 import { motion } from "framer-motion";
 
 const FormattedReport = ({ text }) => {
