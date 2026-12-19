@@ -10,7 +10,7 @@ This platform recently underwent a massive architectural and UI/UX modernization
 2. **Direct Business Access**: Authentication and JWT hurdles have been totally removed for friction-free executive dashboard access.
 3. **True Business Language**: Abstract technical jargon ("Neural Analysis", "Carrier Node", "Telemetry") replaced with standard, clear business English ("Single Prediction", "Service Provider", "Batch Upload").
 4. **Precision ML Thresholds**: Churn probability threshold optimized from `>= 0.70` down to `>= 0.50`, dramatically improving detection accuracy and yielding realistic analytics (from 0.03% to ~7% fleet churn rate).
-5. **AI-Powered Diagnostics**: Integrates with Groq Cloud (`llama-3.1-8b-instant`) to provide detailed, actionable retention plans for both single customer lookups and mass-batch uploads.
+5. **AI-Powered Diagnostics**: Integrates with Google Gemini (`gemini-2.5-flash`) to provide detailed, actionable retention plans for both single customer lookups and mass-batch uploads.
 
 ---
 
@@ -28,7 +28,7 @@ This platform recently underwent a massive architectural and UI/UX modernization
 - **Data Processing**: Pandas, NumPy
 - **Database**: SQLite with SQLAlchemy ORM
 - **Machine Learning**: Scikit-Learn (RandomForestClassifier / XGBoost)
-- **Generative AI**: Groq Cloud API for contextual LLM explanations
+- **Generative AI**: Google Gemini API (`google-genai`) for contextual LLM explanations
 
 ---
 
@@ -73,7 +73,7 @@ python -m venv venv
 pip install -r requirements.txt
 python -m uvicorn app:app --reload --port 5000
 ```
-*Note: Ensure your `.env` contains a valid `GROQ_API_KEY` for AI summaries.*
+*Note: Ensure your `.env` contains a valid `GEMINI_API_KEY` for AI summaries.*
 
 ### Frontend Setup
 ```bash

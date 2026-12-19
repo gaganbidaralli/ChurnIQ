@@ -1,21 +1,22 @@
 import os
-from groq import Groq
 from pathlib import Path
 from dotenv import load_dotenv
+from google import genai
+from google.genai import types
 
 # load .env from the backend root
 env_path = Path(__file__).resolve().parent.parent / ".env"
 load_dotenv(dotenv_path=env_path, override=True)
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 client = None
 
-if GROQ_API_KEY:
-    client = Groq(api_key=GROQ_API_KEY)
+if GEMINI_API_KEY:
+    client = genai.Client(api_key=GEMINI_API_KEY)
 else:
-    print("⚠️ GROQ_API_KEY is not set. AI explanations will be disabled.")
+    print("⚠️ GEMINI_API_KEY is not set. AI explanations will use fallback summaries.")
 
-MODEL = "llama-3.1-8b-instant"
+MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
 def explain_single_customer(features: dict, probability: float):
     def get_fallback():
@@ -60,15 +61,18 @@ def explain_single_customer(features: dict, probability: float):
             2. STRATEGIC RETENTION ROADMAP: 3-5 specific, actionable points.
             3. LONG-TERM VALUE PRESERVATION: Recommendations for future loyalty.
             """
-            resp = client.chat.completions.create(
+            resp = client.models.generate_content(
                 model=MODEL,
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.4,
-                max_tokens=800
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    temperature=0.4,
+                    max_output_tokens=800,
+                ),
             )
-            return resp.choices[0].message.content.strip()
-        except Exception:
-            pass
+            if resp.text:
+                return resp.text.strip()
+        except Exception as e:
+            print(f"⚠️ Gemini single customer explanation failed: {e}")
             
     return get_fallback()
 
@@ -107,15 +111,18 @@ def summarize_batch(stats: dict):
 
             Keep the tone authoritative and extremely detailed.
             """
-            resp = client.chat.completions.create(
+            resp = client.models.generate_content(
                 model=MODEL,
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.6,
-                max_tokens=2000
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    temperature=0.6,
+                    max_output_tokens=2000,
+                ),
             )
-            return resp.choices[0].message.content.strip()
-        except Exception:
-            pass
+            if resp.text:
+                return resp.text.strip()
+        except Exception as e:
+            print(f"⚠️ Gemini batch summary failed: {e}")
             
     return f"""
 **Detailed Batch Executive Summary**
